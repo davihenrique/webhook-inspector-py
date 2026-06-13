@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environment
+.venv/
+venv/
+env/
+ENV/
+
+# PyCharm
+.idea/
+
+# Pytest / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# mypy / pyright
+.mypy_cache/
+.pytype/
+pyrightconfig.json
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Runtime data
+recebidos/
+
+# Windows
+desktop.ini
+Thumbs.db
+ehthumbs.db
