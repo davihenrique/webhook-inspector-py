@@ -1,3 +1,4 @@
+import json
 from datetime import datetime
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
@@ -37,11 +38,8 @@ class EnvioHandler(BaseHTTPRequestHandler):
         request_dir.mkdir(parents=True, exist_ok=True)
 
         headers_path = request_dir / "headers.txt"
-        body_path = request_dir / "body.txt"
+        body_path = request_dir / "body.json"
         credentials_path = request_dir / "credentials.txt"
-        info_path = request_dir / "timestamp.txt"
-
-        info_path.write_text(timestamp_label, encoding="utf-8")
 
         headers_text = "\n".join(f"{name}: {value}" for name, value in self.headers.items())
         headers_path.write_text(headers_text, encoding="utf-8")
@@ -51,7 +49,13 @@ class EnvioHandler(BaseHTTPRequestHandler):
         except UnicodeDecodeError:
             body_text = body_bytes.decode("latin-1")
 
-        body_path.write_text(body_text, encoding="utf-8")
+        try:
+            body_json = json.loads(body_text)
+            body_text_formatted = json.dumps(body_json, indent=2, ensure_ascii=False)
+        except json.JSONDecodeError:
+            body_text_formatted = body_text
+
+        body_path.write_text(body_text_formatted, encoding="utf-8")
 
         content_type = self.headers.get("Content-Type")
         credentials = extract_all(
@@ -66,7 +70,7 @@ class EnvioHandler(BaseHTTPRequestHandler):
         )
 
         print(f"[{timestamp_label}] POST {ENDPOINT} -> {request_dir}")
-        self._respond(200, b'{"status":"ok"}')
+        self._respond(200, b'{"sucesso":true}')
 
     def _respond(self, status: int, payload: bytes) -> None:
         self.send_response(status)
